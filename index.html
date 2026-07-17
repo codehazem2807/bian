@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية بيان - لتحفيظ القرآن أونلاين</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ====== إعدادات عامة ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f8f4ec 0%, #e8e0d5 100%);
+            color: #2d2a24;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* ====== شريط واتساب ثابت في الأعلى ====== */
+        .whatsapp-float-top {
+            background: #25d366;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float-top:hover {
+            background: #1ebe5c;
+            transform: scale(1.01);
+        }
+
+        .whatsapp-float-top i {
+            margin-left: 12px;
+            font-size: 1.4rem;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .whatsapp-float-top a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+        }
+
+        /* ====== الهيدر ====== */
+        header {
+            background: linear-gradient(135deg, #1e3c2c, #2a5a3a);
+            color: #f5efe6;
+            padding: 30px 0 20px;
+            border-radius: 0 0 60px 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾";
+            font-size: 1.8rem;
+            opacity: 0.08;
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            font-weight: bold;
+            color: #f5d7a1;
+            white-space: nowrap;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo h1 span {
+            color: #f5c542;
+            font-weight: 300;
+        }
+
+        .logo p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .header-whatsapp-btn {
+            background: #25d366;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            transition: 0.3s;
+            border: 2px solid #fff;
+        }
+
+        .header-whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+            background: #1ebe5c;
+        }
+
+        .header-whatsapp-btn a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .header-whatsapp-btn i {
+            margin-left: 10px;
+        }
+
+        /* ====== صورة البطل (Hero) ====== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0 60px;
+            gap: 30px;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1e3c2c;
+            line-height: 1.3;
+        }
+
+        .hero-text h2 i {
+            color: #f5c542;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #3d3a32;
+            margin: 20px 0 30px;
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+            border: 5px solid #fff;
+            transition: 0.4s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.25);
+        }
+
+        /* ====== أزرار واتساب المنتشرة ====== */
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25d366;
+            color: #fff;
+            padding: 16px 38px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 5px 0;
+        }
+
+        .btn-whatsapp i {
+            margin-left: 12px;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 14px 30px rgba(37, 211, 102, 0.5);
+            background: #1ebe5c;
+        }
+
+        .btn-outline-whatsapp {
+            background: transparent;
+            border: 3px solid #25d366;
+            color: #25d366;
+            box-shadow: none;
+        }
+
+        .btn-outline-whatsapp:hover {
+            background: #25d366;
+            color: #fff;
+        }
+
+        /* ====== بطاقات المميزات ====== */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e3c2c;
+            text-align: center;
+            margin: 60px 0 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #f5c542;
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid #eee;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: #f5c542;
+        }
+
+        .feature-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 18px;
+            border: 3px solid #f5c542;
+            padding: 5px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #1e3c2c;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #5a554a;
+            margin-bottom: 20px;
+        }
+
+        .feature-card .btn-whatsapp {
+            padding: 12px 28px;
+            font-size: 1rem;
+        }
+
+        /* ====== المعلم ====== */
+        .teacher-section {
+            background: #fff;
+            border-radius: 40px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .teacher-image {
+            flex: 1 1 250px;
+            text-align: center;
+        }
+
+        .teacher-image img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #f5c542;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .teacher-info {
+            flex: 2 1 300px;
+        }
+
+        .teacher-info h3 {
+            font-size: 2.2rem;
+            color: #1e3c2c;
+            margin-bottom: 10px;
+        }
+
+        .teacher-info .badge {
+            display: inline-block;
+            background: #f5c542;
+            color: #1e3c2c;
+            padding: 5px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .teacher-info p {
+            font-size: 1.1rem;
+            color: #3d3a32;
+            margin-bottom: 20px;
+        }
+
+        /* ====== الأسعار ====== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .pricing-card {
+            background: #fff;
+            border-radius: 30px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            border-top: 8px solid #f5c542;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #e74c3c;
+            color: #fff;
+            padding: 5px 35px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: #1e3c2c;
+        }
+
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #f5c542;
+            margin: 15px 0;
+        }
+
+        .pricing-card .price small {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .pricing-card .old-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .pricing-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #3d3a32;
+        }
+
+        .pricing-card ul li i {
+            color: #25d366;
+            margin-left: 10px;
+        }
+
+        /* ====== الفوتر ====== */
+        footer {
+            background: #1e3c2c;
+            color: #e8dfd0;
+            padding: 50px 0 30px;
+            border-radius: 60px 60px 0 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            color: #f5c542;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            opacity: 0.85;
+            max-width: 300px;
+        }
+
+        .footer-col .btn-whatsapp {
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .footer-col .email-link {
+            color: #f5c542;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .footer-col .email-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #3a5a44;
+            padding-top: 25px;
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* ====== زر واتساب عائم (ثابت) ====== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #25d366;
+            color: #fff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 40px;
+            line-height: 70px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #1ebe5c;
+        }
+
+        .whatsapp-float a {
+            color: #fff;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ====== استجابة للجوال ====== */
+        @media (max-width: 768px) {
+            .logo h1 { font-size: 2rem; }
+            .hero-text h2 { font-size: 2rem; }
+            .header-content { flex-direction: column; gap: 15px; text-align: center; }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .whatsapp-float { width: 60px; height: 60px; font-size: 32px; line-height: 60px; left: 15px; bottom: 20px; }
+            .section-title { font-size: 2rem; }
+            .teacher-section { text-align: center; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== شريط واتساب ثابت أعلى الصفحة ====== -->
+    <div class="whatsapp-float-top">
+        <a href="https://wa.me/201063060576?text=السلام%20عليكم%20أريد%20التسجيل%20في%20أكاديمية%20بيان" target="_blank">
+            <i class="fab fa-whatsapp"></i> تواصل معنا الآن على واتساب - رقم: 01063060576
+        </a>
+    </div>
+
+    <!-- ====== الهيدر ====== -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>بيان <span>للتحفيظ</span></h1>
+                <p>أكاديمية تحفيظ القرآن الكريم أونلاين</p>
+            </div>
+            <div class="header-whatsapp-btn">
+                <a href="https://wa.me/201063060576?text=السلام%20عليكم%20أريد%20التسجيل%20في%20أكاديمية%20بيان" target="_blank">
+                    <i class="fab fa-whatsapp"></i> احجز مكانك الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== القسم الرئيسي (Hero) ====== -->
+    <section class="container hero">
+        <div class="hero-text">
+            <h2><i class="fas fa-quran"></i> ارتل القرآن <br> مع أكاديمية <span style="color:#f5c542;">بيان</span></h2>
+            <p>نقدم لك أفضل برامج تحفيظ القرآن الكريم مع معلمين متخصصين، وجلسات فردية، وتقييم مستمر. انضم إلى آلاف الطلاب الذين أتموا حفظهم معنا.</p>
+            <a href="https://wa.me/201063060576?text=السلام%20عليكم%20أريد%20التسجيل%20في%20أكاديمية%20بيان" target="_blank" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> ابدأ رحلة الحفظ الآن
+            </a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/3511042/pexels-photo-3511042.jpeg?auto=compress&cs=tinysrgb&w=600" alt="مصحف ومسجد" loading="lazy">
+        </div>
+    </section>
+
+    <!-- ====== المميزات ====== -->
+    <div class="container" id="features">
+        <h2 class="section-title">لماذا تختار <span style="color:#f5c542;">بيان</span>؟</h2>
+        <div class="features-grid">
+            <!-- بطاقة 1 -->
+            <div class="feature-card">
+                <img src="https://images.pexels.com/photos/3779647/pexels-photo-3779647.jpeg?auto=compress&cs=tinysrgb&w=400" alt="طفل يقرأ القرآن">
+                <h3>معلم متخصص</h3>
+                <p>معلم من الأزهر الشريف مجاز في القراءات العشر.</p>
+                <a href="https://wa.me/201063060576?text=أريد%20التسجيل%20مع%20المعلم%20المتخصص" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> تواصل
+                </a>
+            </div>
+            <!-- بطاقة 2 -->
+            <div class="feature-card">
+                <img src="https://images.pexels.com/photos/7102443/pexels-photo-7102443.jpeg?auto=compress&cs=tinysrgb&w=400" alt="جلسة فردية">
+                <h3>جلسات فردية</h3>
+                <p>متابعة شخصية لكل طالب حسب مستواه وقدراته.</p>
+                <a href="https://wa.me/201063060576?text=أريد%20التسجيل%20في%20جلسات%20فردية" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> تواصل
+                </a>
+            </div>
+            <!-- بطاقة 3 -->
+            <div class="feature-card">
+                <img src="https://images.pexels.com/photos/7005678/pexels-photo-7005678.jpeg?auto=compress&cs=tinysrgb&w=400" alt="شهادة">
+                <h3>شهادات معتمدة</h3>
+                <p>يحصل الطالب على شهادة إتمام معتمدة من الأكاديمية.</p>
+                <a href="https://wa.me/201063060576?text=أريد%20التسجيل%20للحصول%20على%20شهادة" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> تواصل
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== المعلم ====== -->
+    <div class="container">
+        <h2 class="section-title">معلمنا <span style="color:#f5c542;">المجاز</span></h2>
+        <div class="teacher-section">
+            <div class="teacher-image">
+                <img src="https://images.pexels.com/photos/6973905/pexels-photo-6973905.jpeg?auto=compress&cs=tinysrgb&w=400" alt="الشيخ عبد الحليم محمود">
+            </div>
+            <div class="teacher-info">
+                <h3>الشيخ عبد الحليم محمود</h3>
+                <span class="badge"><i class="fas fa-certificate"></i> مجاز في القراءات العشر</span>
+                <p>حافظ لكتاب الله، ومجاز بالسند المتصل إلى رسول الله ﷺ. خبرة تزيد عن 15 عاماً في تحفيظ القرآن الكريم للكبار والصغار.</p>
+                <a href="https://wa.me/201063060576?text=أريد%20التسجيل%20مع%20الشيخ%20عبد%20الحليم%20محمود" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> تواصل مع الشيخ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== الأسعار ====== -->
+    <div class="container">
+        <h2 class="section-title">خطط <span style="color:#f5c542;">الاشتراك</span></h2>
+        <div class="pricing-grid">
+            <!-- بطاقة 1: جلسة واحدة -->
+            <div class="pricing-card">
+                <h3>جلسة فردية</h3>
+                <div class="price">30 <small>ج</small></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> جلسة 45 دقيقة</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة فردية</li>
+                    <li><i class="fas fa-check-circle"></i> تقييم المستوى</li>
+                </ul>
+                <a href="https://wa.me/201063060576?text=أريد%20حجز%20جلسة%20فردية%20بـ%2030%20جنيهاً" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> احجز الآن
+                </a>
+            </div>
+
+            <!-- بطاقة 2: باقة 10 جلسات (خصم 10%) -->
+            <div class="pricing-card" style="border-top-color: #25d366;">
+                <div class="discount-badge">خصم 10%</div>
+                <h3>باقة 10 جلسات</h3>
+                <div class="old-price">300 ج</div>
+                <div class="price">270 <small>ج</small></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> 10 جلسات فردية</li>
+                    <li><i class="fas fa-check-circle"></i> توفير 30 جنيهاً</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة مستمرة</li>
+                </ul>
+                <a href="https://wa.me/201063060576?text=أريد%20التسجيل%20في%20باقة%2010%20جلسات%20خصم%2010%25" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> اشترك الآن
+                </a>
+            </div>
+
+            <!-- بطاقة 3: باقة 20 جلسة (خصم 20%) -->
+            <div class="pricing-card" style="border-top-color: #f5c542;">
+                <div class="discount-badge">خصم 20%</div>
+                <h3>باقة 20 جلسة</h3>
+                <div class="old-price">600 ج</div>
+                <div class="price">480 <small>ج</small></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> 20 جلسة فردية</li>
+                    <li><i class="fas fa-check-circle"></i> توفير 120 جنيهاً</li>
+                    <li><i class="fas fa-check-circle"></i> شهادة إتمام عند الانتهاء</li>
+                </ul>
+                <a href="https://wa.me/201063060576?text=أريد%20التسجيل%20في%20باقة%2020%20جلسة%20خصم%2020%25" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> اشترك الآن
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== الفوتر ====== -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>بيان للتحفيظ</h4>
+                <p>نرسخ حب القرآن في قلوب النشء، ونعلمهم تلاوته وتجويده وحفظه بإتقان.</p>
+                <a href="https://wa.me/201063060576?text=السلام%20عليكم%20أريد%20استفساراً" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> تواصل معنا
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات الاتصال</h4>
+                <p><i class="fas fa-phone" style="margin-left:10px;color:#f5c542;"></i> 01063060576</p>
+                <p><i class="fas fa-envelope" style="margin-left:10px;color:#f5c542;"></i> 
+                    <a href="mailto:codehazem2807@gmail.com" class="email-link">codehazem2807@gmail.com</a>
+                </p>
+                <p><i class="fas fa-clock" style="margin-left:10px;color:#f5c542;"></i> يومياً 9ص - 11م</p>
+            </div>
+            <div class="footer-col">
+                <h4>تابعنا</h4>
+                <div style="display:flex; gap:15px; font-size:2rem; margin-top:10px;">
+                    <a href="https://wa.me/201063060576" target="_blank" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" style="color:#f5c542;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color:#f5c542;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 أكاديمية بيان - جميع الحقوق محفوظة | تصميم احترافي لتسهيل حفظ القرآن</p>
+        </div>
+    </footer>
+
+    <!-- ====== زر واتساب عائم (ثابت) ====== -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/201063060576?text=السلام%20عليكم%20أريد%20التسجيل%20في%20أكاديمية%20بيان" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+</body>
+</html>
